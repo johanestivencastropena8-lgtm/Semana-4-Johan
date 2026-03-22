@@ -1,0 +1,176 @@
+:root {
+  --primary: #4ade80;
+  --primary-dark: #166534;
+  --bg-gray: #f8fafc;
+  --text-dark: #1e293b;
+  --text-light: #64748b;
+  --white: #ffffff;
+  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-gray);
+  color: var(--text-dark);
+}
+
+/* --- Layout del Catálogo --- */
+.catalog-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.catalog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.catalog-body {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .catalog-body { grid-template-columns: 1fr; }
+}
+
+/* --- Search & Sort --- */
+.search-bar {
+  position: relative;
+  flex: 1;
+  min-width: 300px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid #e2e8f0;
+  font-size: 1rem;
+}
+
+.sort-selector select {
+  padding: 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid #e2e8f0;
+  background: white;
+}
+
+/* --- Panel de Filtros --- */
+.filter-panel {
+  background: white;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  height: fit-content;
+}
+
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+
+.filter-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.filter-group select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.filter-group.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* --- Grid de Items --- */
+.item-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* --- Tarjetas (ItemCard) --- */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.card:hover { transform: translateY(-4px); }
+
+.card-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: white;
+}
+
+.badge.available { background: var(--primary); }
+.badge.full { background: #ef4444; }
+
+.card-content { padding: 1.2rem; }
+.card-content h4 { margin: 0 0 0.5rem; font-size: 1.2rem; }
+.instructor { color: var(--text-light); font-size: 0.9rem; margin-bottom: 1rem; }
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.price { font-weight: 700; color: var(--primary-dark); font-size: 1.2rem; }
+.duration { font-size: 0.85rem; color: var(--text-light); }
+
+.btn-book {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--primary-dark);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-book:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+/* --- Spinner --- */
+.yoga-dot-pulse {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #e2e8f0;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
